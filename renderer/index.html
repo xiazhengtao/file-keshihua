@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Structure Viewer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">PS</div>
+          <div>
+            <h1>项目结构图</h1>
+            <p>Project Structure Viewer</p>
+          </div>
+        </div>
+
+        <button class="primary-action" id="chooseFolderButton" type="button">
+          <span aria-hidden="true">+</span>
+          选择项目文件夹
+        </button>
+        <input id="folderInput" type="file" webkitdirectory multiple hidden />
+
+        <div class="path-entry">
+          <input id="pathInput" type="text" placeholder="或粘贴项目路径，例如 D:\codex play" />
+          <button id="loadPathButton" type="button">载入</button>
+        </div>
+
+        <section class="panel">
+          <h2>当前项目</h2>
+          <div class="meta-list" id="projectMeta">
+            <span class="muted">尚未选择文件夹</span>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2>节点属性</h2>
+          <div class="details" id="nodeDetails">
+            <span class="muted">点击图中的任意节点查看详情</span>
+          </div>
+          <form class="rename-form" id="renameForm">
+            <input id="renameInput" type="text" placeholder="新名称" disabled />
+            <button id="renameButton" type="submit" disabled>重命名</button>
+          </form>
+          <div class="detail-actions">
+            <button id="openPathButton" type="button" disabled>打开</button>
+            <button id="showInFolderButton" type="button" disabled>定位</button>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="toolbar">
+          <div class="search-area">
+            <div class="search-wrap">
+              <span aria-hidden="true">/</span>
+              <input id="searchInput" type="search" placeholder="搜索文件名，可带后缀" />
+            </div>
+            <select id="searchResultSelect" class="search-result-select" title="搜索结果" disabled>
+              <option value="">无结果</option>
+            </select>
+          </div>
+          <div class="toolbar-actions">
+            <select id="expandSelect" title="展开选项" disabled>
+              <option value="">展开选项</option>
+            </select>
+            <button id="zoomOutButton" type="button" title="缩小">-</button>
+            <button id="resetViewButton" type="button" title="重置视图">1:1</button>
+            <button id="zoomInButton" type="button" title="放大">+</button>
+            <button id="fitViewButton" type="button" title="适应画布">适应</button>
+          </div>
+        </header>
+
+        <section class="canvas-shell">
+          <div class="empty-state" id="emptyState">
+            <div class="empty-visual">
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+            <h2>把项目变成一张可探索的地图</h2>
+            <p>选择文件夹后，这里会生成可点击、可缩放、可拖拽的结构图。</p>
+          </div>
+          <svg id="graph" role="img" aria-label="项目结构图"></svg>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
